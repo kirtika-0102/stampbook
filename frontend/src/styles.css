@@ -1,0 +1,319 @@
+/* ── StampBook — Vintage Travel Passport ────────────────────────────────
+   Palette: Navy passport blue + cream paper + crimson ink + gold accents
+   Fonts: Abril Fatface (embossed display) + Lato (clean body) + Courier Prime (stamps)
+   Vibe: Physical passport book x Foursquare x vintage travel ephemera
+──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --navy:      #1a2744;
+  --navy-2:    #243460;
+  --navy-3:    #2e3f7c;
+  --cream:     #f9f5ec;
+  --cream-2:   #f2ead6;
+  --cream-3:   #e8dfc0;
+  --crimson:   #c0392b;
+  --crimson-l: rgba(192,57,43,0.1);
+  --gold:      #c8a032;
+  --gold-l:    rgba(200,160,50,0.15);
+  --ink:       #1a1510;
+  --ink-2:     #3a3020;
+  --muted:     #8a7a5a;
+  --muted-2:   #cfc0a0;
+  --border:    #d4c8a8;
+  --border-2:  #b8a878;
+  --green:     #1a6b3a;
+  --shadow:    0 2px 16px rgba(26,39,68,0.12);
+  --shadow-lg: 0 8px 40px rgba(26,39,68,0.2);
+
+  --font-display: 'Abril Fatface', serif;
+  --font-body:    'Lato', sans-serif;
+  --font-stamp:   'Courier Prime', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--cream-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  min-height: 100vh;
+}
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.header {
+  background: var(--navy);
+  padding: 0 36px; height: 64px;
+  display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 20;
+  box-shadow: 0 2px 20px rgba(26,39,68,0.4);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand-stamp {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gold); color: var(--navy);
+  font-size: 20px; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.brand-name {
+  font-family: var(--font-display); font-size: 22px; color: var(--cream); letter-spacing: 0.02em; line-height: 1.1;
+}
+.brand-tag { font-family: var(--font-stamp); font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 0.12em; }
+
+.nav { display: flex; gap: 2px; flex: 1; }
+.nav-btn {
+  font-family: var(--font-body); font-size: 14px; font-weight: 700;
+  background: none; border: none; padding: 8px 16px; border-radius: 4px;
+  cursor: pointer; color: rgba(255,255,255,0.5); transition: all 0.15s;
+}
+.nav-btn:hover { color: white; background: rgba(255,255,255,0.08); }
+.nav-active { color: var(--gold) !important; }
+
+.header-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.hstats { font-family: var(--font-stamp); font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; display: flex; gap: 6px; }
+.hst-sep { opacity: 0.3; }
+
+.btn-connect {
+  font-family: var(--font-body); font-size: 13px; font-weight: 700;
+  background: var(--gold); color: var(--navy); border: none;
+  padding: 9px 20px; border-radius: 4px; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: all 0.15s;
+}
+.btn-connect:hover { background: #d4aa40; }
+
+.wallet-pill {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-stamp); font-size: 12px; color: var(--gold);
+  padding: 7px 14px; background: rgba(200,160,50,0.15); border-radius: 4px;
+  border: 1px solid rgba(200,160,50,0.3);
+}
+.wdot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 5px rgba(74,222,128,0.5); animation: wblink 2s ease infinite; }
+@keyframes wblink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+/* ── Toast ─────────────────────────────────────────────────────────────── */
+.toast {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 36px; font-size: 14px; font-weight: 700; gap: 16px;
+  animation: fadein 0.2s ease;
+}
+@keyframes fadein { from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)} }
+.toast-ok  { background: rgba(26,107,58,0.1); color: var(--green); border-bottom: 1px solid rgba(26,107,58,0.2); }
+.toast-err { background: var(--crimson-l); color: var(--crimson); border-bottom: 1px solid rgba(192,57,43,0.2); }
+.toast-link { font-family: var(--font-stamp); font-size: 12px; color: inherit; text-decoration: none; opacity: 0.7; }
+.toast-link:hover { opacity: 1; }
+
+/* ── Main ──────────────────────────────────────────────────────────────── */
+.main { flex: 1; max-width: 960px; margin: 0 auto; width: 100%; padding: 40px 36px 64px; }
+
+/* ── Passport cover ────────────────────────────────────────────────────── */
+.passport-cover {
+  max-width: 380px; margin: 60px auto;
+  background: var(--navy); border-radius: 12px; padding: 52px 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+.pc-emblem { font-size: 52px; margin-bottom: 4px; }
+.pc-title {
+  font-family: var(--font-display); font-size: 28px; color: var(--gold); letter-spacing: 0.08em;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.pc-sub { font-size: 14px; color: rgba(249,245,236,0.65); line-height: 1.7; }
+.btn-connect-lg {
+  margin-top: 8px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 700;
+  background: var(--gold); color: var(--navy); border: none;
+  padding: 13px 28px; border-radius: 4px; cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.3); transition: all 0.15s;
+}
+.btn-connect-lg:hover { background: #d4aa40; }
+
+/* ── Passport page ─────────────────────────────────────────────────────── */
+.passport-header {
+  display: flex; align-items: center; gap: 20px;
+  padding: 24px 28px;
+  background: var(--navy); border-radius: 10px; margin-bottom: 32px;
+  box-shadow: var(--shadow);
+}
+.ph-emblem { font-size: 36px; flex-shrink: 0; }
+.ph-info { flex: 1; }
+.ph-title { font-family: var(--font-display); font-size: 18px; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 4px; }
+.ph-addr  { font-family: var(--font-stamp); font-size: 12px; color: rgba(249,245,236,0.6); word-break: break-all; margin-bottom: 4px; }
+.ph-stats { font-size: 14px; color: var(--cream); }
+.ph-stats strong { color: var(--gold); }
+.ph-link  { font-family: var(--font-stamp); font-size: 11px; color: rgba(249,245,236,0.45); text-decoration: none; flex-shrink: 0; }
+.ph-link:hover { color: var(--gold); }
+
+/* ── Stamps grid ───────────────────────────────────────────────────────── */
+.stamps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+
+/* ── Stamp card ────────────────────────────────────────────────────────── */
+.stamp-card {
+  background: var(--cream);
+  border: 3px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+.stamp-card::before {
+  content: '';
+  position: absolute; inset: 4px;
+  border: 1px dashed var(--border);
+  border-radius: 4px; pointer-events: none;
+}
+.stamp-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px) rotate(0.5deg); }
+.stamp-new { border-color: var(--navy) !important; animation: stamp-in 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes stamp-in {
+  from { transform: scale(0.7) rotate(-8deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.stamp-inner { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.stamp-circle {
+  width: 100px; height: 100px; border-radius: 50%;
+  border: 3px solid var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; background: var(--cream-2);
+  box-shadow: inset 0 2px 6px rgba(26,39,68,0.1);
+}
+.stamp-emoji      { font-size: 24px; }
+.stamp-place-name { font-family: var(--font-display); font-size: 9px; color: var(--navy); letter-spacing: 0.05em; text-align: center; max-width: 80px; line-height: 1.2; }
+.stamp-geohash    { font-family: var(--font-stamp); font-size: 8px; color: var(--muted); letter-spacing: 0.1em; }
+
+.stamp-meta { display: flex; flex-direction: column; gap: 4px; }
+.sm-coords { font-family: var(--font-stamp); font-size: 10px; color: var(--muted); }
+.sm-note   { font-size: 11px; color: var(--ink-2); font-style: italic; line-height: 1.4; }
+.sm-ledger { font-family: var(--font-stamp); font-size: 9px; color: var(--muted-2); }
+
+/* ── Loading / empty ───────────────────────────────────────────────────── */
+.loading-stamps { text-align: center; padding: 48px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ls-spinner { font-size: 32px; animation: spin-slow 3s linear infinite; }
+@keyframes spin-slow { from{transform:rotate(0)}to{transform:rotate(360deg)} }
+.loading-stamps p { font-size: 14px; color: var(--muted); font-style: italic; }
+
+.no-stamps { text-align: center; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ns-icon { font-size: 52px; margin-bottom: 8px; }
+.no-stamps p { font-size: 15px; color: var(--muted); }
+.btn-first-stamp {
+  font-family: var(--font-body); font-size: 14px; font-weight: 700;
+  background: var(--navy); color: var(--gold); border: none;
+  padding: 12px 24px; border-radius: 4px; cursor: pointer;
+  box-shadow: var(--shadow); transition: all 0.15s;
+}
+.btn-first-stamp:hover { background: var(--navy-2); }
+
+/* ── Places tab ────────────────────────────────────────────────────────── */
+.places-header { margin-bottom: 24px; }
+.places-title { font-family: var(--font-display); font-size: 26px; color: var(--ink); margin-bottom: 6px; }
+.places-sub   { font-size: 14px; color: var(--muted); }
+.places-list  { display: flex; flex-direction: column; gap: 10px; }
+.places-empty { font-size: 14px; color: var(--muted); font-style: italic; padding: 24px 0; }
+
+.place-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 18px; background: var(--cream);
+  border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: var(--shadow); transition: all 0.15s;
+}
+.place-row:hover { box-shadow: var(--shadow-lg); }
+.pr-visited { border-color: rgba(26,107,58,0.3); background: rgba(26,107,58,0.04); }
+.pr-emoji   { font-size: 26px; flex-shrink: 0; }
+.pr-info    { flex: 1; }
+.pr-name    { font-family: var(--font-display); font-size: 17px; color: var(--ink); }
+.pr-detail  { display: flex; gap: 10px; margin-top: 3px; flex-wrap: wrap; }
+.pr-cat     { font-family: var(--font-stamp); font-size: 11px; color: var(--crimson); letter-spacing: 0.08em; }
+.pr-hash    { font-family: var(--font-stamp); font-size: 11px; color: var(--muted); }
+.pr-count   { font-family: var(--font-stamp); font-size: 11px; color: var(--muted); }
+
+.pr-action { flex-shrink: 0; }
+.pr-stamped {
+  font-family: var(--font-stamp); font-size: 11px; font-weight: 700;
+  color: var(--green); letter-spacing: 0.12em;
+  padding: 6px 14px; border: 1px solid rgba(26,107,58,0.3); border-radius: 4px;
+}
+.btn-stamp-place {
+  font-family: var(--font-body); font-size: 13px; font-weight: 700;
+  background: var(--navy); color: var(--gold); border: none;
+  padding: 9px 18px; border-radius: 4px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(26,39,68,0.2); transition: all 0.15s;
+}
+.btn-stamp-place:hover:not(:disabled) { background: var(--navy-2); }
+.btn-stamp-place:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Forms ─────────────────────────────────────────────────────────────── */
+.form-page   { max-width: 520px; }
+.checkin-form {
+  background: var(--cream); border: 1px solid var(--border-2);
+  border-top: 4px solid var(--navy);
+  border-radius: 8px; padding: 32px;
+  display: flex; flex-direction: column; gap: 18px;
+  box-shadow: var(--shadow-lg);
+}
+.cf-title {
+  font-family: var(--font-stamp); font-size: 12px; letter-spacing: 0.22em;
+  color: var(--navy); padding-bottom: 14px; border-bottom: 1px solid var(--border);
+}
+.cf-field { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.cf-field label { font-family: var(--font-stamp); font-size: 10px; letter-spacing: 0.16em; color: var(--muted); }
+.cf-field input {
+  background: var(--cream-2); border: 1px solid var(--border-2);
+  color: var(--ink); padding: 11px 14px; border-radius: 4px;
+  font-family: var(--font-body); font-size: 15px; outline: none;
+  transition: border-color 0.15s;
+}
+.cf-field input:focus { border-color: var(--navy); background: var(--cream); }
+.cf-field input::placeholder { color: var(--muted); font-style: italic; }
+.cf-field input:disabled { opacity: 0.5; cursor: not-allowed; }
+.cf-hint { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.5; }
+.cf-hint a { color: var(--navy); }
+.cf-chars { font-family: var(--font-stamp); font-size: 10px; color: var(--muted); text-align: right; }
+.cf-preview {
+  font-family: var(--font-stamp); font-size: 12px; color: var(--navy);
+  padding: 8px 12px; background: var(--gold-l); border: 1px solid rgba(200,160,50,0.3); border-radius: 4px;
+}
+.cf-err { font-family: var(--font-stamp); font-size: 12px; color: var(--crimson); padding: 10px 14px; background: var(--crimson-l); border-radius: 4px; }
+
+.cat-select { display: flex; flex-wrap: wrap; gap: 6px; }
+.cat-opt {
+  font-family: var(--font-body); font-size: 12px; font-weight: 600;
+  background: var(--cream-2); border: 1px solid var(--border-2);
+  color: var(--muted); padding: 6px 12px; border-radius: 4px; cursor: pointer; transition: all 0.12s;
+}
+.cat-opt:hover { color: var(--navy); border-color: var(--navy); }
+.cat-active { color: var(--navy) !important; border-color: var(--navy) !important; background: var(--gold-l) !important; }
+
+.btn-checkin {
+  font-family: var(--font-display); font-size: 18px;
+  background: var(--navy); color: var(--gold); border: none;
+  padding: 15px; border-radius: 4px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(26,39,68,0.3); transition: all 0.15s;
+}
+.btn-checkin:hover:not(:disabled) { background: var(--navy-2); box-shadow: 0 6px 22px rgba(26,39,68,0.4); }
+.btn-checkin:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Connect prompt small ──────────────────────────────────────────────── */
+.connect-prompt-sm { text-align: center; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cps-icon { font-size: 44px; margin-bottom: 8px; }
+.connect-prompt-sm p { font-size: 15px; color: var(--muted); }
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+.footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 36px; border-top: 2px solid var(--navy);
+  background: var(--navy);
+  font-family: var(--font-stamp); font-size: 11px; color: rgba(249,245,236,0.4); letter-spacing: 0.08em;
+}
+.footer a { color: rgba(249,245,236,0.4); text-decoration: none; }
+.footer a:hover { color: var(--gold); }
+
+@media (max-width: 640px) {
+  .header { padding: 0 16px; }
+  .main   { padding: 24px 16px; }
+  .footer { padding: 14px 16px; flex-direction: column; gap: 4px; }
+  .stamps-grid { grid-template-columns: 1fr 1fr; }
+  .nav { display: none; }
+}
