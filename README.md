@@ -6,9 +6,9 @@ On-chain location check-ins using geohash strings. Collect permanent stamps in y
 
 | | |
 |---|---|
-| **Frontend** | `https://stampbook.vercel.app` |
+| **Frontend** | `https://stampbook-six.vercel.app` |
 | **GitHub** | `https://github.com/YOUR_USERNAME/stampbook` |
-| **Contract** | `https://stellar.expert/explorer/testnet/contract/CONTRACT_ID` |
+| **Contract** | `https://stellar.expert/explorer/testnet/contract/CAXC2RXH6UGSP7XXLOAIT6357CAXVVIKVK4SXJQQ4266NMJJYCEFPEKX` |
 | **Proof TX** | `https://stellar.expert/explorer/testnet/tx/TX_HASH` |
 
 ## How It Works
