@@ -6,8 +6,8 @@ On-chain location check-ins using geohash strings. Collect permanent stamps in y
 
 | | |
 |---|---|
-| **Frontend** | `https://stampbook-six.vercel.app` |
-| **Contract** | `https://stellar.expert/explorer/testnet/contract/CAXC2RXH6UGSP7XXLOAIT6357CAXVVIKVK4SXJQQ4266NMJJYCEFPEKX` |
+| **Frontend** | `https://stampbook-app.vercel.app` |
+| **Contract** | `https://stellar.expert/explorer/testnet/contract/CCPE7S3UN3PBT36LUONQM76HDFXHWBV3WFBSGZKFVSNXNWXWSIGZ325X` |
 
 ## How It Works
 
@@ -21,6 +21,16 @@ On-chain location check-ins using geohash strings. Collect permanent stamps in y
 
 Geohash encodes a geographic location as a short string. Find any location's geohash at [geohash.softeng.co](https://geohash.softeng.co). Precision scales with length: 2 chars = region, 6 chars = neighbourhood, 12 chars = centimetre.
 
+## Why This Project Matters
+
+This project turns a familiar real-world workflow into a verifiable on-chain primitive on Stellar: transparent state transitions, user-authenticated actions, and deterministic outcomes.
+
+## Architecture
+
+- **Smart Contract Layer**: Soroban contract enforces business rules, authorization, and state transitions.
+- **Client Layer**: React + Vite frontend handles wallet UX, transaction composition, and real-time status views.
+- **Wallet/Auth Layer**: Freighter signs every state-changing action so operations are attributable and non-repudiable.
+- **Infra Layer**: Stellar Testnet + Soroban RPC for execution; Vercel for frontend hosting.
 ## Contract Functions
 
 ```rust
@@ -52,3 +62,5 @@ total_checkins() -> u64
 chmod +x scripts/deploy.sh && ./scripts/deploy.sh
 cd frontend && npm install && npm run dev
 ```
+
+
